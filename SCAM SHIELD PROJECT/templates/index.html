@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield | Scam Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="container">
+        <div class="logo">🛡️ ScamShield</div>
+        <p class="subtitle">Check suspicious links and messages.</p>
+
+        <section class="panel">
+            <label for="kind">What do you want to check?</label>
+            <select id="kind">
+                <option value="url">Website URL</option>
+                <option value="message">SMS or message</option>
+            </select>
+
+            <label for="text">Enter URL or message</label>
+            <textarea id="text" rows="5"
+                placeholder="Paste a URL or suspicious message here..."></textarea>
+
+            <button id="scanButton" onclick="scanText()">
+                Analyze Now
+            </button>
+
+            <p id="status" role="status"></p>
+
+            <div id="result" hidden>
+                <h2 id="level"></h2>
+                <p>Risk score: <strong id="score"></strong>/100</p>
+                <div class="bar">
+                    <div id="barFill"></div>
+                </div>
+                <h3>Detected warning signs</h3>
+                <ul id="findings"></ul>
+            </div>
+        </section>
+
+        <p class="notice">
+            Educational prototype. Results are not a guarantee of safety.
+            Never share passwords, OTPs or private account details.
+        </p>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+   
+</body>
+</html>
